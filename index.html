@@ -64,6 +64,7 @@ h2{font-family:'Spectral',serif;font-weight:600;font-size:.85rem;letter-spacing:
 .roadmap-status{margin-left:auto;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;flex-shrink:0;}
 .roadmap-detail{color:#8a7d6a;font-size:.8rem;margin:0 0 0 1.35rem;max-width:56ch;}
 .play-badge{display:inline-block;margin:1rem 0 0 -10px;border-bottom:none;}.play-badge img{height:64px;width:auto;display:block;}
+.shots{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:1.75rem -.5rem 0;padding:0 .5rem .6rem;}.shots img{height:360px;width:auto;flex-shrink:0;border:1px solid var(--line);border-radius:3px;scroll-snap-align:start;}@media (max-width:480px){.shots img{height:300px;}}
 .publisher-line{margin-top:1.5rem;display:flex;align-items:center;gap:.9rem;font-size:.85rem;color:var(--ink-dim);flex-wrap:wrap;}
 .publisher-line img{height:28px;width:auto;opacity:.9;}
 .mail-link{display:inline-block;font-size:1.1rem;margin-top:.5rem;}
@@ -153,6 +154,7 @@ footer p{margin:.3rem 0;}
       <p class="project-desc" data-t="projectDesc"></p>
       <p class="status-line"><span class="status-dot"></span><span data-t="statusLine"></span></p>
       <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.fortysidedstudio.strebenderjager&amp;referrer=utm_source%3Dsito%26utm_medium%3Dweb%26utm_campaign%3Dlancio" target="_blank" rel="noopener"><img id="play-badge" src="assets/badge-play-it.png" alt="Disponibile su Google Play"></a>
+      <div class="shots" id="shots"></div>
       <div class="roadmap" id="roadmap"></div>
     </div>
     <div class="publisher-line">
@@ -205,6 +207,15 @@ function render(lang) {
       '<p class="roadmap-detail">' + item.detail + '</p>';
     rm.appendChild(row);
   });
+  const sh = document.getElementById('shots');
+  sh.innerHTML = '';
+  for (let i = 1; i <= 6; i++) {
+    const im = document.createElement('img');
+    im.src = 'assets/screens/' + lang + '-' + i + '.jpg';
+    im.alt = 'Streben Der ' + (lang === 'de' ? 'Jäger' : 'Jager') + ' — ' + i;
+    im.loading = 'lazy';
+    sh.appendChild(im);
+  }
   const pb = document.getElementById('play-badge');
   pb.src = 'assets/badge-play-' + lang + '.png';
   pb.alt = t.playAlt;
