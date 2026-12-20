@@ -49,6 +49,7 @@ h2{font-family:'Spectral',serif;font-weight:600;font-size:.85rem;letter-spacing:
 .world-cover img{width:100%;height:auto;border:1px solid var(--line);border-radius:2px;display:block;}
 .world-cover p{color:var(--ink-dim);font-size:.75rem;margin:.6rem 0 0;text-align:center;}
 .project-card{background:var(--charcoal-panel);border:1px solid var(--line);border-left:3px solid var(--gold-dim);border-radius:3px;padding:2rem;}
+.project-banner{display:block;width:calc(100% + 4rem);max-width:none;margin:-2rem -2rem 1.5rem;border-bottom:1px solid var(--line);border-radius:3px 3px 0 0;}@media (max-width:480px){.project-banner{width:calc(100% + 3rem);margin:-1.5rem -1.5rem 1.25rem;}}
 .project-title{font-family:'UnifrakturCook',serif;font-size:1.8rem;color:var(--gold);margin:0 0 .3rem;}
 .project-sub{margin:0 0 1.2rem;color:var(--ink-dim);font-style:italic;}
 .project-desc{color:var(--ink);}
@@ -149,6 +150,7 @@ footer p{margin:.3rem 0;}
   <section id="project" class="project">
     <h2 data-t="projectTitle"></h2>
     <div class="project-card">
+      <img class="project-banner" id="project-banner" src="assets/streben-banner.jpg" alt="Streben Der Jager — Digital Edition">
       <h3 class="project-title" data-t="projectName"></h3>
       <p class="project-sub" data-t="projectSub"></p>
       <p class="project-desc" data-t="projectDesc"></p>
@@ -207,6 +209,7 @@ function render(lang) {
       '<p class="roadmap-detail">' + item.detail + '</p>';
     rm.appendChild(row);
   });
+  document.getElementById('project-banner').src = 'assets/streben-banner' + (lang === 'de' ? '-de' : '') + '.jpg';
   const sh = document.getElementById('shots');
   sh.innerHTML = '';
   for (let i = 1; i <= 6; i++) {
